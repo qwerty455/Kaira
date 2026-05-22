@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">AI Assistant</string>
-    <string name="accessibility_description">This service allows the AI Assistant to automatically click buttons, type text, open apps, and scroll based on your voice commands.</string>
+    <string name="app_name">Kaira</string>
+    <string name="accessibility_description">This service allows Kaira to automatically click buttons, type text, open apps, and scroll based on your voice commands.</string>
 </resources>

@@ -99,10 +99,10 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
 
     private fun processVoiceTranscript(transcript: String) {
         viewModelScope.launch {
-            _automationProgress.value = "Gemini is analyzing: \"$transcript\""
+            _automationProgress.value = "Kaira is translating: \"$transcript\""
             _isAutomationRunning.value = true
 
-            MyAccessibilityService.addLog("Processing visual query with Gemini: '$transcript'")
+            MyAccessibilityService.addLog("Kaira processing voice query with Gemini: '$transcript'")
 
             // Call Gemini API to parse voice transcript into automation commands
             val commands = GeminiClient.parseVoiceCommand(transcript)
@@ -128,9 +128,9 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
             ).toInt()
 
             if (commands.isEmpty()) {
-                MyAccessibilityService.addLog("Gemini couldn't map query to any app instructions.")
+                MyAccessibilityService.addLog("Kaira couldn't map query to any app instructions.")
                 historyDao.updateStatus(logId, "FAILED", "Zero device commands generated.")
-                _automationProgress.value = "No instructions generated. Double-check your query structure."
+                _automationProgress.value = "Kaira generated no instructions. Double-check your query structure."
                 _isAutomationRunning.value = false
                 return@launch
             }

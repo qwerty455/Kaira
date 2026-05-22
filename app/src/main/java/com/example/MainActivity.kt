@@ -64,6 +64,65 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+fun rememberFluidGradientBrush(): Brush {
+    val infiniteTransition = rememberInfiniteTransition(label = "fluid_gradient")
+
+    // Dynamic phase shift for deep, fluid color cycling
+    val phase by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = (2 * Math.PI).toFloat(),
+        animationSpec = infiniteRepeatable(
+            animation = tween(22000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "phase"
+    )
+
+    // Vibrant cosmic fluid dynamic colors (shifting across deep blues, magentas, indigos, and dark surfaces)
+    val color1 = Color(
+        red = (0.08f + 0.06f * kotlin.math.sin(phase)).coerceIn(0f, 1f),
+        green = (0.04f + 0.03f * kotlin.math.cos(phase)).coerceIn(0f, 1f),
+        blue = (0.22f + 0.08f * kotlin.math.sin(phase + 1f)).coerceIn(0f, 1f)
+    )
+    val color2 = Color(
+        red = (0.03f + 0.03f * kotlin.math.cos(phase + 2f)).coerceIn(0f, 1f),
+        green = (0.08f + 0.05f * kotlin.math.sin(phase + 3f)).coerceIn(0f, 1f),
+        blue = (0.26f + 0.08f * kotlin.math.cos(phase)).coerceIn(0f, 1f)
+    )
+    val color3 = Color(
+        red = (0.14f + 0.06f * kotlin.math.sin(phase + 4f)).coerceIn(0f, 1f),
+        green = (0.02f + 0.02f * kotlin.math.cos(phase + 1.5f)).coerceIn(0f, 1f),
+        blue = (0.18f + 0.06f * kotlin.math.sin(phase)).coerceIn(0f, 1f)
+    )
+
+    // Fluid coordination shifts across screen boundaries
+    val xOffset by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 800f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(24000, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "x_offset"
+    )
+    val yOffset by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 900f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(28000, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "y_offset"
+    )
+
+    return Brush.linearGradient(
+        colors = listOf(color1, color2, color3),
+        start = androidx.compose.ui.geometry.Offset(xOffset, yOffset),
+        end = androidx.compose.ui.geometry.Offset(xOffset + 1200f, yOffset + 1200f)
+    )
+}
+
+@Composable
 fun AssistantDashboard(
     modifier: Modifier = Modifier,
     viewModel: AssistantViewModel = viewModel()
@@ -103,7 +162,7 @@ fun AssistantDashboard(
 
     Column(
         modifier = modifier
-            .background(MaterialTheme.colorScheme.background)
+            .background(rememberFluidGradientBrush())
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -222,7 +281,7 @@ fun AppHeaderSection() {
 
         Column {
             Text(
-                text = "AI Personal Assistant",
+                text = "Kaira AI",
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 0.5.sp
@@ -230,7 +289,7 @@ fun AppHeaderSection() {
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                text = "Gemini-powered Assistive Automation",
+                text = "Your Female Voice Assistant AI",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.secondary
             )
@@ -249,7 +308,7 @@ fun PermissionsStatusCard(
 ) {
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.70f)
         ),
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier.fillMaxWidth()
@@ -389,7 +448,7 @@ fun VoiceControllerWidget(
     )
 
     Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.70f)),
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -454,11 +513,11 @@ fun VoiceControllerWidget(
 
             // Dynamic Voice State Description Title
             val stateTitle = when (voiceState) {
-                is VoiceState.Idle -> if (isActive) "Ready! Tap play arrow to speak command" else "Configure permissions above to unlock device actions"
-                is VoiceState.Initializing -> "Warming up microphone..."
-                is VoiceState.Listening -> "Listening... Speak your automation intent clearly!"
-                is VoiceState.Processing -> "Gemini is translating audio to command parameters..."
-                is VoiceState.Success -> "Analyzing response..."
+                is VoiceState.Idle -> if (isActive) "Kaira is ready! Tap play to speak to her" else "Configure permissions above to unlock Kaira's actions"
+                is VoiceState.Initializing -> "Kaira is activating her microphone..."
+                is VoiceState.Listening -> "Kaira is listening... Speak your command clearly!"
+                is VoiceState.Processing -> "Kaira is processing with Gemini..."
+                is VoiceState.Success -> "Kaira is analyzing the response..."
                 is VoiceState.Error -> "Error: ${voiceState.message}"
             }
 
